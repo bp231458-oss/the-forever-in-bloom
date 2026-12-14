@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AboutContactSection } from './components/AboutContactSection';
 import { AnnouncementsSection } from './components/AnnouncementsSection';
 import { Footer } from './components/Footer';
@@ -135,6 +136,7 @@ export default function App() {
   return (
     <StoreProvider>
       <StorefrontShell />
+      <Analytics />
     </StoreProvider>
   );
 }
