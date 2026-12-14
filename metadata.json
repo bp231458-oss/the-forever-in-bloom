@@ -1,0 +1,6 @@
+{
+  "name": "The Forever in Bloom",
+  "description": "Handmade satin ribbon rose bouquets, personalised photo bouquets, and customised keepsake gifts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
