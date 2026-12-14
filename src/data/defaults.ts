@@ -6,6 +6,28 @@ import type {
   StoreSettings,
 } from '../types/store';
 
+export const REAL_IMAGES = {
+  heroBlueGingham: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.47_PM.jpeg',
+  blueGinghamSunlit: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.48_PM.jpeg',
+  lavenderSingle: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.47_PM__1_.jpeg',
+  lavenderThreeRoses: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.49_PM.jpeg',
+  twoStandingBouquets: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.48_PM__1_.jpeg',
+  crimsonAndRainbowDuo: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.51_PM__1_.jpeg',
+  premiumBlushStriped: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.51_PM.jpeg',
+  fiveRedRoses: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.53_PM__1_.jpeg',
+  customBlushPleated: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.53_PM.jpeg',
+  customCrimsonBlackGold: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.54_PM.jpeg',
+  customRoyalBlue: '/src/assets/images/real/WhatsApp_Image_2026-12-08_at_3.55.55_PM.jpeg',
+  photoBouquetBlurred: '/src/assets/images/real/photo_bouquet_soft_faces.jpg',
+} as const;
+
+export const REVIEW_SCREENSHOTS = {
+  ig1: '/src/assets/images/reviews/review-ig-1.jpg',
+  ig2: '/src/assets/images/reviews/review-ig-2.jpg',
+  wa1: '/src/assets/images/reviews/review-wa-1.jpg',
+  wa2: '/src/assets/images/reviews/review-wa-2.jpg',
+} as const;
+
 export const STUDIO_IMAGES = {
   heroBlueGingham: '/src/assets/images/hero_blue_gingham_bouquet_1797222246512.jpg',
   crimsonSimple: '/src/assets/images/bouquet_crimson_simple_1797222247270.jpg',
@@ -16,12 +38,20 @@ export const STUDIO_IMAGES = {
 } as const;
 
 export const STUDIO_IMAGE_OPTIONS = [
-  { label: 'Blue Gingham Ribbon Roses', url: STUDIO_IMAGES.heroBlueGingham },
-  { label: 'Crimson Gold-Bordered Roses', url: STUDIO_IMAGES.crimsonSimple },
-  { label: 'Lavender Gold-Marble Trio', url: STUDIO_IMAGES.lavenderMarble },
-  { label: 'Blush Pink Premium Gypsophila', url: STUDIO_IMAGES.premiumPinkGypso },
-  { label: 'Sky Blue & Champagne Premium', url: STUDIO_IMAGES.premiumBlueChampagne },
-  { label: 'Personalised Photo Bouquet', url: STUDIO_IMAGES.photoKeepsake },
+  { label: 'Real Photo: Blue Gingham Bouquet', url: REAL_IMAGES.heroBlueGingham },
+  { label: 'Real Photo: 3 Light Purple Roses', url: REAL_IMAGES.lavenderThreeRoses },
+  { label: 'Real Photo: 5 Red Roses White-Gold Wrap', url: REAL_IMAGES.fiveRedRoses },
+  { label: 'Real Photo: Two Bouquets Standing Together', url: REAL_IMAGES.twoStandingBouquets },
+  { label: 'Real Photo: Personalised Photo Bouquet (Faces Blurred)', url: REAL_IMAGES.photoBouquetBlurred },
+  { label: 'Real Photo: Blush Striped Premium Rose', url: REAL_IMAGES.premiumBlushStriped },
+  { label: 'Real Photo: Blush Pleated Bow Bouquet', url: REAL_IMAGES.customBlushPleated },
+  { label: 'Real Photo: Crimson Black-Gold Single Rose', url: REAL_IMAGES.customCrimsonBlackGold },
+  { label: 'Real Photo: Royal Blue Custom Bouquet', url: REAL_IMAGES.customRoyalBlue },
+  { label: 'Real Photo: Crimson & Rainbow Duo', url: REAL_IMAGES.crimsonAndRainbowDuo },
+  { label: 'Studio: Crimson Gold-Bordered Roses', url: STUDIO_IMAGES.crimsonSimple },
+  { label: 'Studio: Lavender Gold-Marble Trio', url: STUDIO_IMAGES.lavenderMarble },
+  { label: 'Studio: Blush Pink Premium Gypsophila', url: STUDIO_IMAGES.premiumPinkGypso },
+  { label: 'Studio: Sky Blue & Champagne Premium', url: STUDIO_IMAGES.premiumBlueChampagne },
 ];
 
 export const RIBBON_COLOURS = [
@@ -52,7 +82,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
     'The Forever in Bloom crafts handmade satin ribbon rose bouquets, personalised photo bouquets, and customised keepsakes designed to preserve special moments without ever wilting. Every bouquet is folded, arranged, and wrapped by hand to order and includes one signature The Forever in Bloom business card.',
   deliveryNote:
     'Delivery charge is calculated according to your location and confirmed directly with you once your order request is reviewed.',
-  heroPhotoUrl: STUDIO_IMAGES.heroBlueGingham,
+  heroPhotoUrl: REAL_IMAGES.heroBlueGingham,
 };
 
 export const DEFAULT_PRODUCTS: Product[] = [
@@ -65,8 +95,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: 99,
     priceOnRequest: false,
     description:
-      'One handcrafted crimson satin ribbon rose styled in matte black gold-trimmed wrapping, complete with one The Forever in Bloom business card.',
-    imageUrl: STUDIO_IMAGES.crimsonSimple,
+      'One handcrafted crimson satin ribbon rose styled in matte black gold-trimmed wrapping with baby’s breath, complete with one The Forever in Bloom business card.',
+    imageUrl: REAL_IMAGES.customCrimsonBlackGold,
     isFeatured: true,
     isNewArrival: false,
     isActive: true,
@@ -81,8 +111,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: 199,
     priceOnRequest: false,
     description:
-      'Three handmade satin ribbon roses arranged in clean gold-marble wrapping with your preferred ribbon colour and delicate filler accents.',
-    imageUrl: STUDIO_IMAGES.lavenderMarble,
+      'Three handmade light purple satin ribbon roses accented with lilac filler blooms in white gold-marble wrapping and a matching satin ribbon bow.',
+    imageUrl: REAL_IMAGES.lavenderThreeRoses,
     isFeatured: true,
     isNewArrival: false,
     isActive: true,
@@ -97,8 +127,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: 299,
     priceOnRequest: false,
     description:
-      'Five everlasting hand-folded satin ribbon roses wrapped in crisp gold-trimmed sheets with baby’s breath and a matching satin bow.',
-    imageUrl: STUDIO_IMAGES.heroBlueGingham,
+      'Five everlasting crimson red satin ribbon roses wrapped in crisp white gold-bordered sheets with delicate baby’s breath and a red satin bow.',
+    imageUrl: REAL_IMAGES.fiveRedRoses,
     isFeatured: true,
     isNewArrival: false,
     isActive: true,
@@ -106,16 +136,16 @@ export const DEFAULT_PRODUCTS: Product[] = [
   },
   {
     id: 'simple-7-roses',
-    title: '7 Roses — Simple Packaging',
+    title: '7 Roses — Royal Blue Custom Bouquet',
     category: 'Simple',
     roseCount: 7,
     packagingType: 'Simple Packaging',
     price: 399,
     priceOnRequest: false,
     description:
-      'Seven royal blue and sky satin ribbon roses presented in pleated gingham and gold-bordered wrapping with baby’s breath.',
-    imageUrl: STUDIO_IMAGES.heroBlueGingham,
-    isFeatured: false,
+      'Seven royal cobalt blue handcrafted satin ribbon roses presented in soft sky-blue wrapping with delicate baby’s breath and a cobalt satin bow.',
+    imageUrl: REAL_IMAGES.customRoyalBlue,
+    isFeatured: true,
     isNewArrival: false,
     isActive: true,
     sortOrder: 40,
@@ -209,9 +239,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: 149,
     priceOnRequest: false,
     description:
-      'One blush pink handmade satin ribbon rose styled in layered Korean pleated wrapping with delicate baby’s breath and a keepsake card.',
-    imageUrl: STUDIO_IMAGES.premiumPinkGypso,
-    isFeatured: false,
+      'One blush pink handmade satin ribbon rose styled in layered Korean pleated blush wrapping with an oversized pleated bow, delicate baby’s breath, and a keepsake card.',
+    imageUrl: REAL_IMAGES.customBlushPleated,
+    isFeatured: true,
     isNewArrival: false,
     isActive: true,
     sortOrder: 110,
@@ -225,8 +255,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: 249,
     priceOnRequest: false,
     description:
-      'Three handcrafted blush and dusty-rose satin ribbon roses surrounded by abundant white gypsophila and multi-layered Korean premium wrap.',
-    imageUrl: STUDIO_IMAGES.premiumPinkGypso,
+      'Three handcrafted satin ribbon roses styled in layered Korean premium wraps—shown here in our signature blue gingham and light purple gold-marble bouquet styles.',
+    imageUrl: REAL_IMAGES.twoStandingBouquets,
+    imageFit: 'contain',
     isFeatured: true,
     isNewArrival: false,
     isActive: true,
@@ -353,8 +384,8 @@ export const DEFAULT_PRODUCTS: Product[] = [
     price: null,
     priceOnRequest: true,
     description:
-      'A custom keepsake photo bouquet featuring your chosen number of printed Polaroid snapshots, keepsake accents, dried gypsophila, gold-trimmed Korean wrap, and one The Forever in Bloom business card. Priced according to photo count and customisation.',
-    imageUrl: STUDIO_IMAGES.photoKeepsake,
+      'A custom keepsake photo bouquet featuring your chosen number of printed snapshots, cute keepsake stickers, dried gypsophila accents, gold-trimmed wrap, and one The Forever in Bloom business card. Customer faces are softly blurred in our sample preview for privacy.',
+    imageUrl: REAL_IMAGES.photoBouquetBlurred,
     isFeatured: true,
     isNewArrival: true,
     isActive: true,
@@ -370,7 +401,7 @@ export const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
     announcementTag: 'Now Introducing',
     launchDateNote: 'Pre-Orders Open',
     description:
-      'Alongside our classic single and multi-rose ribbon bouquets, we are introducing custom duo combinations pairing your choice of rose shades—from deep crimson and dusty blush to soft lilac and sky blue—with Polaroid photo keepsake stems and delicate gypsophila.',
+      'Alongside our classic single and multi-rose ribbon bouquets, we are introducing custom duo combinations pairing your choice of rose shades—from deep crimson and pastel multicolour to light purple and sky blue—with Polaroid photo keepsake stems and delicate gypsophila.',
     highlights: [
       'Choose any combination of our signature satin ribbon rose shades',
       'Optional printed memory snapshots, message tags & keepsake accents',
@@ -379,9 +410,9 @@ export const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
     ],
     priceText: 'Price on Request',
     photos: [
-      STUDIO_IMAGES.photoKeepsake,
-      STUDIO_IMAGES.premiumBlueChampagne,
-      STUDIO_IMAGES.heroBlueGingham,
+      REAL_IMAGES.photoBouquetBlurred,
+      REAL_IMAGES.crimsonAndRainbowDuo,
+      REAL_IMAGES.twoStandingBouquets,
     ],
     isActive: true,
     sortOrder: 10,
@@ -390,58 +421,58 @@ export const DEFAULT_ANNOUNCEMENTS: Announcement[] = [
 
 export const DEFAULT_GALLERY: GalleryItem[] = [
   {
-    id: 'gal-blue-gingham',
-    title: 'Blue Ribbon Roses in Gingham Wrap',
+    id: 'gal-premium-blush-striped',
+    title: 'Blush Pink Satin Rose — Striped Wrap',
     caption:
-      'Hand-folded sky and royal blue satin roses framed in pastel yellow gingham and matte black gold-bordered wrap.',
-    category: 'Custom Colour Wrap',
-    imageUrl: STUDIO_IMAGES.heroBlueGingham,
-    isHero: true,
+      'Handcrafted pink satin ribbon rose nestled in striped translucent Korean wrap with delicate baby’s breath and a matching satin bow.',
+    category: 'Premium Packaging',
+    imageUrl: REAL_IMAGES.premiumBlushStriped,
+    isHero: false,
+  },
+  {
+    id: 'gal-crimson-white-gold',
+    title: '5 Red Ribbon Roses in White & Gold Wrap',
+    caption:
+      'Five hand-folded crimson satin roses accented with fresh white baby’s breath in crisp gold-bordered wrapping.',
+    category: '5 Roses Bouquet',
+    imageUrl: REAL_IMAGES.fiveRedRoses,
+    isHero: false,
+  },
+  {
+    id: 'gal-blush-pleated-bow',
+    title: 'Pastel Blush Pleated Bow Bouquet',
+    caption:
+      'Soft pastel pink ribbon rose finished with an oversized pleated bow and gold-trimmed Korean paper.',
+    category: 'Custom Pleated Wrap',
+    imageUrl: REAL_IMAGES.customBlushPleated,
+    isHero: false,
   },
   {
     id: 'gal-crimson-black-gold',
-    title: 'Crimson Satin Roses with Baby’s Breath',
+    title: 'Crimson & Black-Gold Single Rose',
     caption:
-      'Handmade crimson satin roses arranged with crisp baby’s breath in white and matte black gold-bordered wrap.',
-    category: 'Simple Packaging',
-    imageUrl: STUDIO_IMAGES.crimsonSimple,
+      'Signature crimson satin rose framed in matte black gold-bordered paper with baby’s breath and a crimson satin bow.',
+    category: '1 Rose Bouquet',
+    imageUrl: REAL_IMAGES.customCrimsonBlackGold,
     isHero: false,
   },
   {
-    id: 'gal-lavender-marble',
-    title: 'Lavender Trio in Gold Marble',
+    id: 'gal-royal-blue-custom',
+    title: 'Cobalt Blue Satin Rose Bouquet',
     caption:
-      'Soft lilac and dusty lavender satin roses accented with delicate dried blooms in ivory gold-marble paper.',
-    category: 'Simple Packaging',
-    imageUrl: STUDIO_IMAGES.lavenderMarble,
+      'Shimmering royal blue satin ribbon roses with baby’s breath in sky-blue wrap and a deep cobalt ribbon bow.',
+    category: 'Custom Colour Bouquet',
+    imageUrl: REAL_IMAGES.customRoyalBlue,
     isHero: false,
   },
   {
-    id: 'gal-blush-premium',
-    title: 'Blush & Dusty Rose Pleated Bouquet',
+    id: 'gal-blue-gingham-hero',
+    title: 'Blue Ribbon Roses in Gingham Wrap',
     caption:
-      'Handcrafted blush and dusty-rose satin roses nestled in abundant gypsophila and multi-layer Korean pleated wrap.',
-    category: 'Premium Packaging',
-    imageUrl: STUDIO_IMAGES.premiumPinkGypso,
-    isHero: false,
-  },
-  {
-    id: 'gal-blue-champagne-premium',
-    title: 'Sky Blue & Champagne Luxury Wrap',
-    caption:
-      'Sky blue, cobalt, and warm champagne ribbon roses framed by a cloud of white gypsophila and dual satin bows.',
-    category: 'Premium Packaging',
-    imageUrl: STUDIO_IMAGES.premiumBlueChampagne,
-    isHero: false,
-  },
-  {
-    id: 'gal-photo-keepsake',
-    title: 'Personalised Polaroid Photo Bouquet',
-    caption:
-      'Bespoke keepsake arrangement pairing printed Polaroid memories with crimson and blush satin roses.',
-    category: 'Photo Bouquet',
-    imageUrl: STUDIO_IMAGES.photoKeepsake,
-    isHero: false,
+      'Hand-folded sky and royal blue satin roses framed in yellow gingham and matte black gold-bordered wrap with a royal blue bow.',
+    category: 'Custom Colour Wrap',
+    imageUrl: REAL_IMAGES.heroBlueGingham,
+    isHero: true,
   },
 ];
 
@@ -449,37 +480,39 @@ export const DEFAULT_REVIEWS: CustomerReview[] = [
   {
     id: 'rev-ig-bouquet',
     customerName: 'Verified Instagram Customer',
-    occasion: 'Custom Ribbon Bouquet · Handle Hidden',
+    occasion: 'Instagram Review · Handle Hidden',
     platform: 'Instagram',
-    quote:
-      'The bouquet was even better than I imagined. The satin fold details and wrapping looked so elegant—absolutely loved it.',
+    quote: 'The bouquet was even better than I imagined. Absolutely loved it ❤️',
+    screenshotUrl: REVIEW_SCREENSHOTS.ig1,
     approved: true,
   },
   {
     id: 'rev-ig-rose',
     customerName: 'Verified Instagram Customer',
-    occasion: 'Single Satin Rose Gift · Handle Hidden',
+    occasion: 'Instagram Review · Handle Hidden',
     platform: 'Instagram',
-    quote:
-      'Thank you so much for this wonderful rose. It feels so special knowing it will never wilt.',
+    quote: 'Thank you so much for this wonderful rose ❤️',
+    screenshotUrl: REVIEW_SCREENSHOTS.ig2,
     approved: true,
   },
   {
     id: 'rev-wa-feedback-1',
     customerName: 'Verified WhatsApp Customer',
-    occasion: 'Birthday Keepsake Order · Number Hidden',
+    occasion: 'WhatsApp Review · Details Hidden',
     platform: 'WhatsApp',
     quote:
-      'Oh my goodness, it is too beautiful and amazing! Loved every detail of the wrapping and colour combination.',
+      "Ohhhhh myyyyyy goodness 😍 It's too beautiful and amazing yrrr! I loved it so much 🤗",
+    screenshotUrl: REVIEW_SCREENSHOTS.wa1,
     approved: true,
   },
   {
     id: 'rev-wa-feedback-2',
     customerName: 'Verified WhatsApp Customer',
-    occasion: 'Premium Gypsophila Bouquet · Number Hidden',
+    occasion: 'WhatsApp Review · Details Hidden',
     platform: 'WhatsApp',
     quote:
-      'Exceeded my expectations 100x! Truly so happy I can barely express it—it looks extraordinarily pretty in person.',
+      "Meri expectations se zyada 100× acha ❤️ Really I'm very happy I can't express it 🥹 Very beautiful pretty it's looking!",
+    screenshotUrl: REVIEW_SCREENSHOTS.wa2,
     approved: true,
   },
 ];

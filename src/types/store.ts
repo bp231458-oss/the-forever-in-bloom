@@ -10,6 +10,7 @@ export interface Product {
   priceOnRequest: boolean;
   description: string;
   imageUrl: string;
+  imageFit?: 'cover' | 'contain';
   isFeatured: boolean;
   isNewArrival: boolean;
   isActive: boolean;
@@ -45,6 +46,7 @@ export interface CustomerReview {
   occasion: string;
   platform: 'Instagram' | 'WhatsApp';
   quote: string;
+  screenshotUrl?: string;
   approved: boolean;
 }
 

@@ -70,12 +70,20 @@ export function ProductDetailModal({
         className="bg-[#F6FAF1] border border-[#233E33]/18 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl grid grid-cols-1 md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="md:col-span-6 bg-[#E4EDDA] relative">
+        <div
+          className={`md:col-span-6 relative ${
+            product.imageFit === 'contain' ? 'bg-[#C7BDD9]' : 'bg-[#E4EDDA]'
+          }`}
+        >
           <BouquetImage
             src={product.imageUrl}
             alt={`${product.title} — ${product.packagingType}`}
-            containerClassName="aspect-[4/5] md:h-full md:aspect-auto"
-            className="w-full h-full object-cover"
+            containerClassName={`aspect-[4/5] md:h-full md:aspect-auto ${
+              product.imageFit === 'contain' ? 'bg-[#C7BDD9]' : ''
+            }`}
+            className={`w-full h-full ${
+              product.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+            }`}
             fallbackTitle={product.title}
             fallbackSubtitle={product.packagingType}
           />

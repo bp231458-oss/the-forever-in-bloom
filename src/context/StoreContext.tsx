@@ -19,7 +19,11 @@ import type {
   StoreSettings,
 } from '../types/store';
 
-const STORAGE_KEY = 'forever_in_bloom_store_v1';
+const STORAGE_KEY = 'forever_in_bloom_store_v3';
+const LEGACY_STORAGE_KEYS = [
+  'forever_in_bloom_store_v2',
+  'forever_in_bloom_store_v1',
+];
 
 interface PersistedStore {
   settings: StoreSettings;
@@ -35,14 +39,32 @@ function loadStore(): PersistedStore {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
+      let legacyOrders: BouquetOrder[] = [];
+      let legacyInquiries: ContactInquiry[] = [];
+      for (const key of LEGACY_STORAGE_KEYS) {
+        try {
+          const legacyRaw = localStorage.getItem(key);
+          if (legacyRaw) {
+            const legacyParsed = JSON.parse(legacyRaw) as Partial<PersistedStore>;
+            if (Array.isArray(legacyParsed.orders) && legacyOrders.length === 0) {
+              legacyOrders = legacyParsed.orders;
+            }
+            if (Array.isArray(legacyParsed.inquiries) && legacyInquiries.length === 0) {
+              legacyInquiries = legacyParsed.inquiries;
+            }
+          }
+        } catch {
+          // Ignore legacy parse issues
+        }
+      }
       return {
         settings: DEFAULT_SETTINGS,
         products: DEFAULT_PRODUCTS,
         announcements: DEFAULT_ANNOUNCEMENTS,
         gallery: DEFAULT_GALLERY,
         reviews: DEFAULT_REVIEWS,
-        orders: [],
-        inquiries: [],
+        orders: legacyOrders,
+        inquiries: legacyInquiries,
       };
     }
     const parsed = JSON.parse(raw) as Partial<PersistedStore>;

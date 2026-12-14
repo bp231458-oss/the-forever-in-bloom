@@ -125,8 +125,8 @@ export function HeroSection({
               <BouquetImage
                 src={heroImage}
                 alt="Handcrafted sky blue and royal blue satin ribbon roses wrapped in yellow gingham and black gold-bordered paper"
-                containerClassName="aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[460px]"
-                className="w-full h-full object-cover"
+                containerClassName="aspect-[4/4] sm:aspect-[4/3] lg:aspect-auto lg:flex-1 lg:min-h-[480px] bg-[#161916]"
+                className="w-full h-full object-contain"
                 fallbackTitle="The Forever in Bloom"
                 fallbackSubtitle="Handcrafted Satin Ribbon Rose Bouquets"
               />

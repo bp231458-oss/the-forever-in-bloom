@@ -1,23 +1,29 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import type { GalleryItem } from '../types/store';
+import type { CustomerReview, GalleryItem } from '../types/store';
 import { BouquetImage } from './BouquetImage';
 
 export function GalleryReviewsSection() {
   const { gallery, reviews, settings } = useStore();
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const [lightboxReview, setLightboxReview] = useState<CustomerReview | null>(
+    null
+  );
 
   const approvedReviews = reviews.filter((r) => r.approved);
 
   useEffect(() => {
-    if (!lightboxItem) return;
+    if (!lightboxItem && !lightboxReview) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxItem(null);
+      if (e.key === 'Escape') {
+        setLightboxItem(null);
+        setLightboxReview(null);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxItem]);
+  }, [lightboxItem, lightboxReview]);
 
   return (
     <section
@@ -65,8 +71,12 @@ export function GalleryReviewsSection() {
                 <BouquetImage
                   src={item.imageUrl}
                   alt={item.title}
-                  containerClassName="aspect-[4/5]"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  containerClassName={`aspect-[4/5] ${
+                    item.isHero ? 'bg-[#161916]' : ''
+                  }`}
+                  className={`w-full h-full ${
+                    item.isHero ? 'object-contain' : 'object-cover'
+                  } transition-transform duration-300 group-hover:scale-[1.02]`}
                   fallbackTitle={item.title}
                   fallbackSubtitle={item.category}
                 />
@@ -102,8 +112,9 @@ export function GalleryReviewsSection() {
                 Verified Customer Reviews
               </h2>
               <p className="text-sm text-[#4E5A4F] mt-2 max-w-2xl leading-relaxed">
-                Messages shared by customers on Instagram and WhatsApp. Personal
-                handles and phone numbers are kept hidden for customer privacy.
+                Genuine messages shared by our customers on Instagram and
+                WhatsApp. All personal handles, profile photos, and phone
+                numbers are hidden for customer privacy.
               </p>
             </div>
 
@@ -120,31 +131,59 @@ export function GalleryReviewsSection() {
             {approvedReviews.map((review) => (
               <article
                 key={review.id}
-                className="bg-[#F6FAF1] border border-[#233E33]/14 rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 boutique-shadow"
+                className="bg-[#F6FAF1] border border-[#233E33]/14 rounded-2xl overflow-hidden flex flex-col justify-between boutique-shadow"
               >
-                <blockquote className="font-display italic text-xl sm:text-2xl text-[#233E33] leading-relaxed">
-                  “{review.quote}”
-                </blockquote>
+                {review.screenshotUrl && (
+                  <button
+                    type="button"
+                    onClick={() => setLightboxReview(review)}
+                    className="w-full bg-[#191B1E] p-3 flex items-center justify-center cursor-pointer group border-b border-[#233E33]/12"
+                    aria-label={`View larger ${review.customerName} review screenshot`}
+                  >
+                    <img
+                      src={review.screenshotUrl}
+                      alt={`Verified customer review from ${review.customerName}`}
+                      referrerPolicy="no-referrer"
+                      className="w-full max-h-64 object-contain transition-transform duration-300 group-hover:scale-[1.01]"
+                    />
+                  </button>
+                )}
 
-                <footer className="pt-4 border-t border-[#233E33]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4E5A4F]">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-[#233E33]">
-                      {review.customerName}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{review.occasion}</span>
-                  </div>
-                  <span className="font-semibold text-[#9E4D5D]">
-                    {review.platform}
-                  </span>
-                </footer>
+                <blockquote className="p-6 flex-1 flex flex-col justify-between gap-4">
+                  <p className="text-sm sm:text-base text-[#242B24] leading-relaxed italic">
+                    “{review.quote}”
+                  </p>
+
+                  <footer className="pt-3 border-t border-[#233E33]/10 flex flex-wrap items-center justify-between gap-2 text-xs text-[#4E5A4F]">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-[#233E33]">
+                        {review.customerName}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{review.occasion}</span>
+                    </div>
+                    {review.screenshotUrl ? (
+                      <button
+                        type="button"
+                        onClick={() => setLightboxReview(review)}
+                        className="font-semibold text-[#9E4D5D] hover:text-[#233E33] underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                      >
+                        Enlarge
+                      </button>
+                    ) : (
+                      <span className="font-semibold text-[#9E4D5D]">
+                        {review.platform}
+                      </span>
+                    )}
+                  </footer>
+                </blockquote>
               </article>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Lightbox Modal */}
+      {/* Gallery Lightbox Modal */}
       {lightboxItem && (
         <div
           className="fixed inset-0 z-50 bg-[#242B24]/75 backdrop-blur-xs flex items-center justify-center p-4"
@@ -185,6 +224,49 @@ export function GalleryReviewsSection() {
                   {lightboxItem.caption}
                 </p>
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Review Screenshot Lightbox Modal */}
+      {lightboxReview && (
+        <div
+          className="fixed inset-0 z-50 bg-[#242B24]/80 backdrop-blur-xs flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightboxReview.customerName}
+          onClick={() => setLightboxReview(null)}
+        >
+          <div
+            className="bg-[#F6FAF1] border border-[#233E33]/18 rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative bg-[#191B1E] p-4">
+              {lightboxReview.screenshotUrl && (
+                <img
+                  src={lightboxReview.screenshotUrl}
+                  alt={lightboxReview.customerName}
+                  referrerPolicy="no-referrer"
+                  className="w-full max-h-[70vh] object-contain"
+                />
+              )}
+              <button
+                type="button"
+                onClick={() => setLightboxReview(null)}
+                className="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#F6FAF1] text-[#233E33] flex items-center justify-center shadow hover:bg-[#E4EDDA] cursor-pointer"
+                aria-label="Close review preview"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="p-6">
+              <p className="text-xs font-semibold text-[#9E4D5D]">
+                {lightboxReview.customerName} · {lightboxReview.occasion}
+              </p>
+              <p className="text-sm text-[#242B24] mt-2 italic leading-relaxed">
+                “{lightboxReview.quote}”
+              </p>
             </div>
           </div>
         </div>

@@ -39,16 +39,16 @@ export function ShopSection({
   const filteredProducts = useMemo(() => {
     if (activeFilter === 'All') {
       if (showAllSimplePremium) return activeProducts;
-      // Curated balanced showcase when viewing "All" (9 cards: 4 Simple, 4 Premium, 1 Photo Bouquet)
+      // Curated balanced showcase when viewing "All" (includes all 5 real product photos + studio pieces)
       const featuredIds = new Set([
         'simple-1-rose',
         'simple-3-roses',
         'simple-5-roses',
-        'simple-15-roses',
+        'simple-7-roses',
+        'premium-1-rose',
         'premium-3-roses',
         'premium-5-roses',
         'premium-10-roses',
-        'premium-20-roses',
         'new-launch-photo-bouquet',
       ]);
       const curated = activeProducts.filter(
@@ -127,8 +127,14 @@ export function ShopSection({
                 <BouquetImage
                   src={product.imageUrl}
                   alt={`${product.title} — ${product.packagingType}`}
-                  containerClassName="aspect-[4/5]"
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                  containerClassName={`aspect-[4/5] ${
+                    product.imageFit === 'contain' ? 'bg-[#C7BDD9]' : ''
+                  }`}
+                  className={`w-full h-full ${
+                    product.imageFit === 'contain'
+                      ? 'object-contain'
+                      : 'object-cover'
+                  } transition-transform duration-300 group-hover:scale-[1.02]`}
                   fallbackTitle={product.title}
                   fallbackSubtitle={product.packagingType}
                 />
